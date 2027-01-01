@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formulaic Demo | n8n AI Agent</title>
+<meta name="description" content="Private Formulaic workflow demo by n8n AI Agent: outreach, social approval, modeling, clinic and financial voice agents with human review.">
+<link rel="canonical" href="https://n8n-aiagent.github.io/n8n-ai-agent-demo/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f1f5f9;color:#0f172a;font-size:14px;line-height:1.45}
+a{color:#1d4ed8}header{background:#0f2440;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font-weight:800;font-size:17px}.brand small{display:block;font-weight:500;color:#cbd5e1;font-size:12px}
+.pill{border:1px solid #475569;border-radius:999px;padding:4px 10px;font-size:12px;color:#e2e8f0;white-space:nowrap}
+main{max-width:1280px;margin:0 auto;padding:18px 16px 8px}.intro{margin:2px 0 14px;color:#475569}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:#fff;border:1px solid #dbe3ee;border-radius:12px;padding:16px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.card.wide{grid-column:1/-1}h1{font-size:20px;margin:0 0 6px}h2{font-size:16px;margin:0 0 6px;color:#0f2440}h3{font-size:13px;margin:14px 0 5px;color:#0f2440}
+.chip{display:inline-block;background:#e8eef7;color:#1e3a5f;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.note{color:#64748b;font-size:13px}label{display:block;font-weight:600;font-size:12px;margin:10px 0 4px;color:#334155}
+input[type=text],input[type=password],input[type=number],textarea{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;font:inherit;background:#fff}
+input:focus,textarea:focus{outline:2px solid #93c5fd;border-color:#2563eb}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:500;margin-top:12px}.check input{margin-top:2px}
+button,.btn{display:inline-block;margin-top:14px;background:#123a6d;color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{background:#0f2f59}button:disabled{opacity:.55;cursor:wait}
+.callout{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:11px 12px;margin-top:12px}.big{font-size:19px;font-weight:800;color:#0f2440}
+.drawer{position:sticky;top:14px;background:#fff;border:1px solid #dbe3ee;border-radius:12px;box-shadow:0 1px 2px rgba(15,23,42,.05);overflow:hidden}
+.drawer-head{background:#0f2440;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}.drawer-head h2{color:#fff;margin:0}
+#result{padding:14px 16px;max-height:calc(100vh - 150px);overflow-y:auto;overflow-wrap:anywhere}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kv div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px}.kv b{display:block;font-size:16px;color:#0f2440}
+pre{white-space:pre-wrap;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace}
+ul{margin:6px 0;padding-left:18px}.err{color:#b91c1c;font-weight:600}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.steps span{background:#eef2f7;border-radius:999px;padding:3px 9px;font-size:12px;color:#334155}
+#loginWrap{max-width:420px;margin:44px auto}.hidden{display:none!important}footer{max-width:1280px;margin:0 auto;padding:14px 16px 26px;color:#64748b;font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.drawer{position:static}#result{max-height:70vh}}
+@media(max-width:640px){.cards,.row,.kv{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}
+</style></head><body>
+<header><div class="brand">n8n AI Agent<small>Formulaic private workflow demo</small></div><span class="pill">Login required · Human approval required</span></header>
+<main>
+<section id="loginWrap" class="card"><span class="chip">Private demo</span><h1>Login to demo</h1>
+<p class="note">Agentic workflows for financial-services outreach, social approval, and consulting/modeling support. Nothing is emailed, posted, or sent to a CRM in this demo.</p>
+<label for="demoUser">Username</label><input id="demoUser" type="text" autocomplete="username" placeholder="Username">
+<label for="demoPass">Password</label><input id="demoPass" type="password" autocomplete="current-password" placeholder="Demo password">
+<button id="loginBtn" type="button">Login to demo</button><p id="loginMsg" class="note" role="status"></p></section>
+<section id="app" class="hidden">
+<p class="intro"><strong>Choose a workflow.</strong> Every result stops for human review — nothing is emailed, posted, or sent to a CRM.</p>
+<div class="layout"><div class="cards">
+<article class="card"><span class="chip">Outreach</span><h2>1. Outreach + enrichment</h2>
+<p class="note">Score a prospect, create a personalized email draft, and run compliance checks.</p>
+<label for="firstName">First name</label><input id="firstName" type="text" value="Alex">
+<label for="firm">Firm</label><input id="firm" type="text" value="Northbridge Wealth">
+<label for="signal">Recent signal</label><input id="signal" type="text" value="recently expanded the advisory team">
+<label class="check"><input id="suppressed" type="checkbox"> Prospect is suppressed / do-not-contact (test blocking)</label>
+<button type="button" onclick="runOutreach(this)">Run outreach demo</button></article>
+<article class="card"><span class="chip">Social</span><h2>2. Social approval</h2>
+<p class="note">Create LinkedIn, X, and Facebook drafts with a compliance approval queue.</p>
+<label for="topic">Topic</label><textarea id="topic" rows="4">How quantitative research can support better portfolio decisions</textarea>
+<button type="button" onclick="runSocial(this)">Run social demo</button></article>
+<article class="card wide"><span class="chip">Modeling</span><h2>3. Modeling agent</h2>
+<p class="note">Run scenario calculations and prepare a consultant-review summary.</p>
+<div class="row"><div><label for="portfolioValue">Portfolio value ($)</label><input id="portfolioValue" type="number" value="500000"></div>
+<div><label for="annualContribution">Annual contribution ($)</label><input id="annualContribution" type="number" value="25000"></div>
+<div><label for="years">Years</label><input id="years" type="number" value="15"></div>
+<div><label for="assumedReturn">Assumed return (%)</label><input id="assumedReturn" type="number" value="6"></div></div>
+<button type="button" onclick="runModeling(this)">Run modeling demo</button></article>
+<article class="card"><span class="chip">Real calling demo</span><h2>4. Clinic voice agent — appointment booking</h2>
+<p class="note">Call the AI receptionist and book a dental appointment by voice. The agent checks live availability in Google Sheets through n8n, confirms your details, books the appointment, and sends confirmation emails.</p>
+<div class="callout"><strong>Call Riley, AI receptionist</strong><div class="big">+1 (531) 776 4029</div><span class="note">Wellness Partners Dental Clinic · 1200 Congress Avenue, Suite 400, Austin, TX 78701 · Mon–Fri 9 AM–5 PM CT · AI and recording disclosure at call start</span></div>
+<div class="callout"><strong>Try saying</strong><p>“Hi, I’d like to book a cleaning with Dr. Sarah Mitchell next Monday morning.”</p><span class="note">The agent will ask your name, phone, email, preferred time, check availability, confirm, and book.</span></div>
+<a class="btn" href="https://n8n-aiagent.github.io/n8n-clinic-voice-demo/" target="_blank" rel="noopener">Open clinic voice Talk page</a>
+<p class="note">Unlock with the demo password, or call +1 (531) 776 4029. Demo clinic data only. No medical advice. For emergencies, call emergency services.</p></article>
+<article class="card"><span class="chip">Real calling demo</span><h2>5. Financial advisory voice agent — consultation booking</h2>
+<p class="note">Talk to Avery, the AI scheduling assistant for Northbridge Wealth Advisory in Austin, Texas, and book a 30-minute financial consultation by voice. The agent checks availability through n8n, confirms your details, books the consultation, reads back a booking reference, and sends confirmation emails.</p>
+<div class="callout"><strong>Talk to Avery, AI scheduling assistant</strong><div class="big">Browser Talk only</div><span class="note">Northbridge Wealth Advisory, Austin, TX · Advisor: Michael Carter, CFP · Mon–Fri 9 AM–5 PM CT · 30-minute consultations · AI and recording disclosure at call start · No phone number assigned to this demo</span></div>
+<div class="callout"><strong>Try saying</strong><p>“Hi, I’d like to schedule a consultation about retirement planning next Tuesday morning.”</p><span class="note">The agent will ask your name, phone, email, general topic, preferred date and time, check availability, confirm, and book.</span></div>
+<a class="btn" href="https://n8n-aiagent.github.io/n8n-financial-voice-demo/" target="_blank" rel="noopener">Open financial advisory Talk page</a>
+<p class="note">Unlock with the demo password, then choose Talk to Avery. Demo only. Not financial, investment, tax, or legal advice. Do not share account numbers, Social Security numbers, or payment details.</p></article>
+</div>
+<aside class="drawer" aria-live="polite"><div class="drawer-head"><h2>Result</h2><span class="pill">Human review</span></div>
+<div id="result"><h3>Your result will appear here</h3><p class="note">Choose one demo. Results are shown as a business-ready summary, not raw technical data.</p>
+<div class="steps"><span>Research</span><span>→</span><span>Draft</span><span>→</span><span>Compliance check</span><span>→</span><span>Human approval</span></div></div></aside>
+</div></section></main>
+<footer><span>Prepared by <a href="https://n8naiagent.org/">n8n AI agent</a>. In the paid pilot, Apollo/Apify, CRM, sequencer, social accounts, and internal systems connect here.</span><span>Demo data only · Human approval required</span></footer>
+<script>
+const BASE="https://installer.n8naiagent.org";
+const EP={outreach:BASE+"/webhook/fa-demo-outreach-821e53111102",social:BASE+"/webhook/fa-demo-social-b0efb69702a7",modeling:BASE+"/webhook/fa-demo-modeling-3b9b18c0285a"};
+let USER="",PASS="";
+const $=id=>document.getElementById(id),val=id=>$(id).value.trim();
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const list=a=>Array.isArray(a)&&a.length?"<ul>"+a.map(x=>"<li>"+esc(typeof x==="object"?JSON.stringify(x):x)+"</li>").join("")+"</ul>":"<p class=note>None reported.</p>";
+const checks=list;
+function show(html){$("result").innerHTML=html;$("result").scrollTop=0;if(innerWidth<=980)$("result").scrollIntoView({behavior:"smooth"});}
+async function login(){const u=val("demoUser"),p=$("demoPass").value,msg=$("loginMsg"),btn=$("loginBtn");
+if(!u||!p){msg.textContent="Enter the demo username and password.";return;}
+btn.disabled=true;msg.textContent="Checking demo access…";
+try{const res=await fetch(EP.outreach,{method:"POST",headers:{"Content-Type":"application/json","x-demo-user":u,"x-demo-key":p},body:JSON.stringify({authCheck:true})});
+const d=await res.json().catch(()=>({}));
+if(!res.ok||d.ok===false)throw new Error(d.error||d.message||("Login failed ("+res.status+")"));
+USER=u;PASS=p;$("loginWrap").classList.add("hidden");$("app").classList.remove("hidden");
+}catch(e){msg.innerHTML="<span class=err>"+esc(e.message||"Could not reach the demo service.")+"</span>";}finally{btn.disabled=false;}}
+async function post(url,data,render,btn){if(btn)btn.disabled=true;
+show("<h3>Running workflow…</h3><p class=note>Calling the live n8n workflow. AI results can take a little while.</p>");
+try{const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","x-demo-user":USER,"x-demo-key":PASS},body:JSON.stringify(data)});
+const d=await res.json().catch(()=>({}));
+if(!res.ok||d.ok===false)throw new Error(d.error||d.message||("Request failed ("+res.status+")"));render(d);
+}catch(e){show("<h3>Could not run this demo</h3><p class=err>"+esc(e.message||e)+"</p><p class=note>Please try again. If this persists, the workflow endpoint may be unavailable.</p>");}finally{if(btn)btn.disabled=false;}}
+function runOutreach(btn){post(EP.outreach,{firstName:val("firstName"),firm:val("firm"),signal:val("signal"),suppressed:$("suppressed").checked},d=>{const r=d.research||{};
+show(`<span class=chip>Outreach result</span><h3>${esc(d.status||"Draft ready for human review")}</h3><p class=note>AI used: ${esc(d.aiUsed??"—")}</p><h3>Prospect summary</h3><p>${esc(r.prospect_summary||d.summary||"—")}</p><div class=kv><div>Fit score<b>${esc(r.fit_score??d.fitScore??"—")}</b></div><div>Confidence<b>${esc(r.confidence??"—")}</b></div></div><h3>Talking points</h3>${list(r.talking_points)}<h3>Email draft</h3><pre>${esc(d.emailDraft||d.draft||"—")}</pre><h3>Compliance</h3><p>${esc(d.compliance?.status||d.complianceStatus||"—")}</p>${checks(d.compliance?.checks||d.complianceChecks)}<h3>Next step</h3><p>${esc(d.nextStep||"Human approval required before sending.")}</p>`);},btn);}
+function runSocial(btn){post(EP.social,{topic:val("topic")},d=>{const p=d.posts||d.drafts||{};
+show(`<span class=chip>Social result</span><h3>${esc(d.status||"Drafts ready for approval")}</h3><p class=note>AI used: ${esc(d.aiUsed??"—")}</p><h3>LinkedIn</h3><pre>${esc(p.linkedin||d.linkedin||"—")}</pre><h3>X</h3><pre>${esc(p.x||d.x||"—")}</pre><h3>Facebook</h3><pre>${esc(p.facebook||d.facebook||"—")}</pre><h3>Compliance</h3><p>${esc(d.compliance?.status||d.complianceStatus||"—")}</p>${checks(d.compliance?.checks||d.complianceChecks||d.risks)}<h3>Approval queue</h3>${list(d.approvalQueue||d.queue)}<h3>Next step</h3><p>${esc(d.nextStep||"Human approval required before posting.")}</p>`);},btn);}
+function runModeling(btn){post(EP.modeling,{portfolioValue:Number(val("portfolioValue")),annualContribution:Number(val("annualContribution")),years:Number(val("years")),assumedReturn:Number(val("assumedReturn"))},d=>{const s=d.scenarios||d.results||{};
+const kv=Object.entries(s).filter(([,v])=>typeof v!=="object").map(([k,v])=>`<div>${esc(k)}<b>${esc(v)}</b></div>`).join("");
+show(`<span class=chip>Modeling result</span><h3>${esc(d.status||"Scenario ready for consultant review")}</h3><p class=note>AI used: ${esc(d.aiUsed??"—")}</p>${kv?`<div class=kv>${kv}</div>`:""}<h3>Summary</h3><p>${esc(d.summary||d.consultantSummary||"—")}</p><h3>Assumptions</h3>${list(d.assumptions)}<h3>Limitations</h3>${checks(d.risks||d.limitations)}<h3>Review checklist</h3>${checks(d.reviewChecklist)}<p class=note>Demo calculation only. This is not investment advice.</p>`);},btn);}
+$("loginBtn").addEventListener("click",login);
+$("demoPass").addEventListener("keydown",e=>{if(e.key==="Enter")login();});
+</script></body></html>

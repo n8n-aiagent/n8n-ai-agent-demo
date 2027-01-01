@@ -82,9 +82,8 @@ const BASE="https://installer.n8naiagent.org";
 const EP={outreach:BASE+"/webhook/fa-demo-outreach-821e53111102",social:BASE+"/webhook/fa-demo-social-b0efb69702a7",modeling:BASE+"/webhook/fa-demo-modeling-3b9b18c0285a"};
 let USER="",PASS="";
 const $=id=>document.getElementById(id),val=id=>$(id).value.trim();
-const esc=s=>String(s&&typeof s==="object"?Object.entries(s).map(([k,v])=>k+": "+(v&&typeof v==="object"?JSON.stringify(v):v)).join("
-"):s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const list=a=>Array.isArray(a)&&a.length?"<ul>"+a.map(x=>"<li>"+esc(typeof x==="object"?JSON.stringify(x):x)+"</li>").join("")+"</ul>":"<p class=note>None reported.</p>";
+const esc=s=>String(s&&typeof s==="object"?Object.entries(s).map(([k,v])=>k+": "+(v&&typeof v==="object"?JSON.stringify(v):v)).join(" | "):s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const list=a=>Array.isArray(a)&&a.length?"<ul>"+a.map(x=>"<li>"+esc(typeof x==="object"?JSON.stringify(x):x)+"</li>").join(" | ")+"</ul>":"<p class=note>None reported.</p>";
 const checks=list;const details=d=>"<h3>Workflow details</h3><pre>"+esc(Object.fromEntries(Object.entries(d).filter(([k])=>!["research","posts","drafts","emailDraft","summary","assumptions","risks","limitations","reviewChecklist"].includes(k))))+"</pre>";
 function show(html){$("result").innerHTML=html;$("result").scrollTop=0;if(innerWidth<=980)$("result").scrollIntoView({behavior:"smooth"});}
 async function login(){const u=val("demoUser"),p=$("demoPass").value,msg=$("loginMsg"),btn=$("loginBtn");
@@ -106,7 +105,7 @@ show(`<span class=chip>Outreach result</span><h3>${esc(d.status||"Draft ready fo
 function runSocial(btn){post(EP.social,{topic:val("topic")},d=>{const p=d.posts||d.drafts||{};
 show(`<span class=chip>Social result</span><h3>${esc(d.status||"Drafts ready for approval")}</h3><p class=note>AI used: ${esc(d.aiUsed??"—")}</p><h3>LinkedIn</h3><pre>${esc(p.linkedin||d.linkedin||"—")}</pre><h3>X</h3><pre>${esc(p.x||d.x||"—")}</pre><h3>Facebook</h3><pre>${esc(p.facebook||d.facebook||"—")}</pre><h3>Compliance</h3><p>${esc(d.compliance?.status||d.complianceStatus||"—")}</p>${checks(d.compliance?.checks||d.complianceChecks||d.risks)}<h3>Approval queue</h3>${list(d.approvalQueue||d.queue)}<h3>Next step</h3><p>${esc(d.nextStep||"Human approval required before posting.")}</p>`);},btn);}
 function runModeling(btn){post(EP.modeling,{portfolioValue:Number(val("portfolioValue")),annualContribution:Number(val("annualContribution")),years:Number(val("years")),assumedReturn:Number(val("assumedReturn"))},d=>{const s=d.scenarios||d.results||{};
-const kv=Object.entries(s).filter(([,v])=>typeof v!=="object").map(([k,v])=>`<div>${esc(k)}<b>${esc(v)}</b></div>`).join("");
+const kv=Object.entries(s).filter(([,v])=>typeof v!=="object").map(([k,v])=>`<div>${esc(k)}<b>${esc(v)}</b></div>`).join(" | ");
 show(`<span class=chip>Modeling result</span><h3>${esc(d.status||"Scenario ready for consultant review")}</h3><p class=note>AI used: ${esc(d.aiUsed??"—")}</p>${kv?`<div class=kv>${kv}</div>`:""}<h3>Summary</h3><p>${esc(d.summary||d.consultantSummary||"—")}</p><h3>Assumptions</h3>${list(d.assumptions)}<h3>Limitations</h3>${checks(d.risks||d.limitations)}<h3>Review checklist</h3>${checks(d.reviewChecklist)}<p class=note>Demo calculation only. This is not investment advice.</p>`);},btn);}
 $("loginBtn").addEventListener("click",login);
 $("demoPass").addEventListener("keydown",e=>{if(e.key==="Enter")login();});

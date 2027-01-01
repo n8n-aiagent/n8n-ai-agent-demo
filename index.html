@@ -82,9 +82,10 @@ const BASE="https://installer.n8naiagent.org";
 const EP={outreach:BASE+"/webhook/fa-demo-outreach-821e53111102",social:BASE+"/webhook/fa-demo-social-b0efb69702a7",modeling:BASE+"/webhook/fa-demo-modeling-3b9b18c0285a"};
 let USER="",PASS="";
 const $=id=>document.getElementById(id),val=id=>$(id).value.trim();
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc=s=>String(s&&typeof s==="object"?Object.entries(s).map(([k,v])=>k+": "+(v&&typeof v==="object"?JSON.stringify(v):v)).join("
+"):s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const list=a=>Array.isArray(a)&&a.length?"<ul>"+a.map(x=>"<li>"+esc(typeof x==="object"?JSON.stringify(x):x)+"</li>").join("")+"</ul>":"<p class=note>None reported.</p>";
-const checks=list;
+const checks=list;const details=d=>"<h3>Workflow details</h3><pre>"+esc(Object.fromEntries(Object.entries(d).filter(([k])=>!["research","posts","drafts","emailDraft","summary","assumptions","risks","limitations","reviewChecklist"].includes(k))))+"</pre>";
 function show(html){$("result").innerHTML=html;$("result").scrollTop=0;if(innerWidth<=980)$("result").scrollIntoView({behavior:"smooth"});}
 async function login(){const u=val("demoUser"),p=$("demoPass").value,msg=$("loginMsg"),btn=$("loginBtn");
 if(!u||!p){msg.textContent="Enter the demo username and password.";return;}
@@ -98,7 +99,7 @@ async function post(url,data,render,btn){if(btn)btn.disabled=true;
 show("<h3>Running workflow…</h3><p class=note>Calling the live n8n workflow. AI results can take a little while.</p>");
 try{const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","x-demo-user":USER,"x-demo-key":PASS},body:JSON.stringify(data)});
 const d=await res.json().catch(()=>({}));
-if(!res.ok||d.ok===false)throw new Error(d.error||d.message||("Request failed ("+res.status+")"));render(d);
+if(!res.ok||d.ok===false)throw new Error(d.error||d.message||("Request failed ("+res.status+")"));render(d);$("result").insertAdjacentHTML("beforeend",details(d));
 }catch(e){show("<h3>Could not run this demo</h3><p class=err>"+esc(e.message||e)+"</p><p class=note>Please try again. If this persists, the workflow endpoint may be unavailable.</p>");}finally{if(btn)btn.disabled=false;}}
 function runOutreach(btn){post(EP.outreach,{firstName:val("firstName"),firm:val("firm"),signal:val("signal"),suppressed:$("suppressed").checked},d=>{const r=d.research||{};
 show(`<span class=chip>Outreach result</span><h3>${esc(d.status||"Draft ready for human review")}</h3><p class=note>AI used: ${esc(d.aiUsed??"—")}</p><h3>Prospect summary</h3><p>${esc(r.prospect_summary||d.summary||"—")}</p><div class=kv><div>Fit score<b>${esc(r.fit_score??d.fitScore??"—")}</b></div><div>Confidence<b>${esc(r.confidence??"—")}</b></div></div><h3>Talking points</h3>${list(r.talking_points)}<h3>Email draft</h3><pre>${esc(d.emailDraft||d.draft||"—")}</pre><h3>Compliance</h3><p>${esc(d.compliance?.status||d.complianceStatus||"—")}</p>${checks(d.compliance?.checks||d.complianceChecks)}<h3>Next step</h3><p>${esc(d.nextStep||"Human approval required before sending.")}</p>`);},btn);}

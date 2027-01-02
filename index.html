@@ -89,7 +89,7 @@ function show(html){$("result").innerHTML=html;$("result").scrollTop=0;if(innerW
 async function login(){const u=val("demoUser"),p=$("demoPass").value,msg=$("loginMsg"),btn=$("loginBtn");
 if(!u||!p){msg.textContent="Enter the demo username and password.";return;}
 btn.disabled=true;msg.textContent="Checking demo access…";
-try{const res=await fetch(EP.outreach,{method:"POST",headers:{"Content-Type":"application/json","x-demo-user":u,"x-demo-key":p},body:JSON.stringify({authCheck:true})});
+try{const res=await fetch(EP.outreach,{method:"POST",headers:{"Content-Type":"application/json","x-demo-user":u,"x-demo-key":p},body:JSON.stringify({action:'auth-check'})});
 const d=await res.json().catch(()=>({}));
 if(!res.ok||d.ok===false)throw new Error(d.error||d.message||("Login failed ("+res.status+")"));
 USER=u;PASS=p;$("loginWrap").classList.add("hidden");$("app").classList.remove("hidden");
